@@ -28,6 +28,28 @@ class EngineTests(unittest.TestCase):
         for x in ['3.13.5','29.10.2026','https://a.ru/0.7777','Te-gl_0010.jpg']:self.assertIn(x,value)
         self.assertEqual(round_text('0,0005')[0],'0,001')
         self.assertEqual(round_text('0.0004')[0],'0.0004')
+    def test_short_decimals_are_not_zero_padded(self):
+        value,skipped=round_text('0,5; 0.12; 1,20; 1.200; 0,12345; 0.1200; -2.5; 7')
+        self.assertEqual(value,'0,5; 0,12; 1,20; 1,200; 0,123; 0,120; -2,5; 7')
+        self.assertEqual(skipped,[])
+        self.assertEqual(round_text('1.2',places=2)[0],'1,2')
+        self.assertEqual(round_text('1.245',places=2)[0],'1,25')
+
+    def test_short_decimals_in_text_table_and_equation(self):
+        from reportfmt.engine import alltext
+        d=self.fixture();d.add_paragraph('Числа 0,5; 0.12; 0,12345.')
+        table=d.add_table(rows=2,cols=1);table.cell(0,0).text='Значение'
+        table.cell(1,0).text='0,5; 0.12; 0,12345'
+        p=d.add_paragraph('Выражение ');m=E.SubElement(p._p,M+'oMath')
+        r=E.SubElement(m,M+'r');E.SubElement(r,M+'t').text='x = 0.5 + 0.12 + 0.12345'
+        _,out,result=self.save_fix(d);pkg=Package(out)
+        self.assertEqual(result['needs_fixes'],0,result['remaining'])
+        self.assertIn('0,5; 0,12; 0,123',alltext(pkg.document))
+        self.assertIn('0,5; 0,12; 0,123',alltext(pkg.document.find('.//w:tbl',NS)))
+        self.assertIn('0,5 + 0,12 + 0,123',alltext(pkg.document.find('.//m:oMath',NS)))
+        self.assertNotIn('0,500',alltext(pkg.document))
+        self.assertNotIn('0,120',alltext(pkg.document))
+
     def test_fragmented_number_and_reference(self):
         d=self.fixture();p=d.add_paragraph();p.add_run('Отклик 0.98');p.add_run('34, источник [');p.add_run('2]')
         d.add_heading('СПИСОК ЛИТЕРАТУРЫ',1)

@@ -10,7 +10,7 @@ function renderProfile(rules,name='Лабораторные работы'){
     ['Таблицы',`${rules.table_pt} пт во всех таблицах. ${rules.table_header_bold?'Полужирная шапка таблицы':'Шапка без полужирного начертания'}`],
     ['Формулы и рисунки','Отделены пустыми строками. Интервал пустой строки — одинарный'],
     ['Библиография',`С новой страницы, без гиперссылок. По ширине; слева ${rules.bibliography_paragraph?.left_cm??1.25} см, справа ${rules.bibliography_paragraph?.right_cm??0} см, выступ ${rules.bibliography_paragraph?.hanging_cm??1.25} см; интервал ${rules.bibliography_paragraph?.line??1.5}, до / после 0 пт`],
-    ['Заголовки и числа',`${rules.heading_numbers?'Стили Заголовок 1 / 2 связаны со списком 1 / 1.1':'Заголовки без нумерации'}. Дробные значения: ${rules.decimal_places} знака`],
+    ['Заголовки и числа',`${rules.heading_numbers?'Стили Заголовок 1 / 2 связаны со списком 1 / 1.1':'Заголовки без нумерации'}. Дробные значения: до ${rules.decimal_places} знаков, без добавления нулей`],
     ['Знаки и формулы',`Длинное тире заменяется на дефис. Формулы, степени и индексы - уравнения Word, ${rules.equation_pt} пт`]];
   $('profile').replaceChildren();for(const [title,text] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=title;dd.textContent=text;$('profile').append(dt,dd);}
 }

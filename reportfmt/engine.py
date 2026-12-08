@@ -176,7 +176,11 @@ def round_text(value, places=3, tiny="preserve"):
     def replace(m):
         if any(a <= m.start() < b for a, b in protected):
             return m[0]
-        number = Decimal(m[0].replace(",", "."))
+        literal = m[0].replace(",", ".")
+        # Preserve the precision supplied by the author; only shorten longer decimals.
+        if len(literal.split(".", 1)[1]) <= places:
+            return literal.replace(".", ",")
+        number = Decimal(literal)
         rounded = number.quantize(quantum, rounding=ROUND_HALF_UP)
         if rounded == 0 and number != 0 and tiny == "preserve":
             skipped.append(m[0])
