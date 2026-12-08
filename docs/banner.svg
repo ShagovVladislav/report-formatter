@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+<title id="title">Report Formatter</title><desc id="desc">Проверка DOCX и сборка отчётов из Markdown</desc>
+<rect width="1200" height="280" rx="12" fill="#f2f5f7"/>
+<path d="M951 49h100l40 40v140H951z" fill="white" stroke="#9caebb" stroke-width="2"/>
+<path d="M1051 49v40h40M975 121h92M975 143h92M975 165h62M975 195h92" fill="none" stroke="#9caebb" stroke-width="2"/>
+<text x="56" y="72" font-family="Segoe UI,Arial,sans-serif" font-size="15" letter-spacing="3" fill="#596d7d">PYTHON / DOCX / MARKDOWN</text>
+<text x="54" y="143" font-family="Segoe UI,Arial,sans-serif" font-size="57" font-weight="650" fill="#243747">Report Formatter</text>
+<text x="56" y="194" font-family="Segoe UI,Arial,sans-serif" font-size="24" fill="#596d7d">Проверка и оформление учебных отчётов</text>
+<text x="56" y="236" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#596d7d">Локальный веб-интерфейс · Редактируемые формулы Word · Настраиваемые правила</text>
+</svg>

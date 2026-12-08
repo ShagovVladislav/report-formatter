@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-token" content="__TOKEN__"><title>Оформление отчётов</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="header-inner"><a class="brand" href="/">Отчёты<span>Локальная программа</span></a><button type="button" class="quiet" id="quit">Завершить работу</button></div></header>
+<main>
+<div class="intro"><h1>Оформление отчёта</h1><p>Проверьте документ или соберите его из Markdown по вашим правилам.</p></div>
+<div class="workspace">
+<section class="editor" aria-label="Работа с отчётом">
+<div class="tabs" role="tablist" aria-label="Операция"><button role="tab" aria-selected="true" data-mode="fix">Исправить DOCX</button><button role="tab" aria-selected="false" data-mode="check">Проверить DOCX</button><button role="tab" aria-selected="false" data-mode="build">Из Markdown</button></div>
+<form id="form">
+<h2 id="operation-title">Выберите отчёт</h2><p class="muted" id="operation-help">Программа сохранит исправленную копию. Исходный файл останется у вас.</p>
+<label class="upload" id="dropzone" for="document"><span class="file-icon" aria-hidden="true">DOCX</span><strong id="file-name">Перетащите файл сюда</strong><span id="file-help">или нажмите, чтобы выбрать .docx</span><input id="document" type="file" accept=".docx" required></label>
+<div id="markdown-options" hidden>
+<div class="field"><label for="sources">Источники <span class="muted">JSON, если используются ссылки [@id]</span></label><input id="sources" type="file" accept=".json"></div>
+<div class="field"><span class="field-label">Иллюстрации и вложения</span><div class="asset-controls"><label class="small-button" for="assets">Добавить файлы</label><input class="visually-hidden" id="assets" type="file" multiple><label class="small-button" for="asset-folder">Добавить папку</label><input class="visually-hidden" id="asset-folder" type="file" webkitdirectory multiple><button type="button" class="text-button" id="clear-assets">Очистить</button></div><p class="muted" id="asset-count">Вложений нет. Папку figures добавьте целиком, если она указана в Markdown.</p></div>
+<label class="check"><input id="cover" type="checkbox" checked>Добавить титульный лист</label>
+</div>
+<details class="options"><summary>Дополнительные настройки</summary><div class="option-content"><label class="check"><input type="checkbox" id="word">Обновить содержание через Microsoft Word</label><label class="check"><input type="checkbox" id="pdf">Также сохранить PDF через Word</label><div class="field"><label for="rules">Другой файл правил <span class="muted">необязательно</span></label><input id="rules" type="file" accept=".json"></div></div></details>
+<div class="submit-row"><button type="submit" class="primary" id="submit">Исправить отчёт</button><span class="muted">Файлы обрабатываются на этом компьютере.</span></div>
+<p id="form-error" class="error-text" role="alert" hidden></p>
+</form>
+<section id="result" class="result" aria-live="polite" hidden><div class="result-heading"><h2 id="result-title">Обработка</h2><span id="result-state"></span></div><p id="result-message"></p><div id="downloads" class="downloads"></div><p class="muted" id="saved-note" hidden>Результаты также сохранены в папке программы: output / web.</p><details id="issues-panel" hidden><summary id="issues-title">Замечания</summary><ul id="issues"></ul></details><details id="changes-panel" hidden><summary>Что было исправлено</summary><ul id="changes"></ul></details></section>
+</section>
+<aside><h2>Текущие правила</h2><p class="profile-name">Лабораторные работы</p><dl id="profile"><dt>Страница</dt><dd>A4; поля 3 / 1,5 / 2 / 2 см</dd><dt>Текст</dt><dd>Times New Roman, 14 пт<br>Интервал 1,5; абзац 1,25 см</dd><dt>Таблицы</dt><dd>Шапка без полужирного начертания</dd><dt>Формулы и рисунки</dt><dd>Отделены пустыми строками<br>Интервал пустой строки — одинарный</dd><dt>Библиография</dt><dd>По первому упоминанию<br>Страница → сайт → URL → дата</dd><dt>Заголовки и числа</dt><dd>Заголовки без нумерации<br>Дробные значения: 3 знака</dd></dl><details class="reference-example"><summary>Образец электронного источника</summary><p>pandas.read_excel [Электронный ресурс] // pandas URL: https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html (дата обращения: 2026.10.03).</p></details><p class="footnote">После оформления просмотрите переносы страниц и проверьте содержание отчёта.</p></aside>
+</div>
+<footer>DOCX и Markdown<span>Без отправки документов на внешний сервер</span></footer>
+</main></body></html>

@@ -1,0 +1,83 @@
+{
+  "font": "Times New Roman",
+  "body_pt": 14,
+  "body_line": 1.5,
+  "first_line_cm": 1.25,
+  "margins_cm": {
+    "top": 2,
+    "bottom": 2,
+    "left": 3,
+    "right": 1.5
+  },
+  "heading_numbers": true,
+  "replace_em_dash": true,
+  "bibliography_hyperlinks": false,
+  "bibliography_paragraph": {
+    "left_cm": 1.25,
+    "right_cm": 0,
+    "hanging_cm": 1.25,
+    "before_pt": 0,
+    "after_pt": 0,
+    "line": 1.5
+  },
+  "decimal_places": 3,
+  "tiny_values": "preserve",
+  "table_pt": 12,
+  "table_header_bold": false,
+  "illustration_blank_pt": 14,
+  "bibliography_accessed": "",
+  "web_sources": {},
+  "caption_pt": 14,
+  "equation_pt": 14,
+  "equation_blank_pt": 14,
+  "code_pt": 11,
+  "preserve_cover": true,
+  "remove_assignment_source": true,
+  "remove_uncited_sources": true,
+  "inline_indices": {
+    "F1": [
+      "F",
+      "1"
+    ],
+    "Rb": [
+      "R",
+      "b"
+    ],
+    "μG": [
+      "μ",
+      "G"
+    ],
+    "σn": [
+      "σ",
+      "n"
+    ],
+    "D₂": [
+      "D",
+      "2"
+    ]
+  },
+  "structural_headings": [
+    "ВВЕДЕНИЕ",
+    "ЗАКЛЮЧЕНИЕ",
+    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
+    "СПИСОК ЛИТЕРАТУРЫ",
+    "БИБЛИОГРАФИЯ",
+    "БИБЛИОГРАФИЧЕСКИЙ СПИСОК"
+  ],
+  "bibliography_headings": [
+    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
+    "СПИСОК ЛИТЕРАТУРЫ",
+    "БИБЛИОГРАФИЯ",
+    "БИБЛИОГРАФИЧЕСКИЙ СПИСОК"
+  ],
+  "cover": {
+    "ministry": "Учебное заведение",
+    "institution": "Название образовательной организации",
+    "institute": "Институт или факультет",
+    "department": "Кафедра",
+    "student": "Иванов И.И.",
+    "group": "Группа",
+    "teacher": "Преподаватель",
+    "city": "Город"
+  }
+}

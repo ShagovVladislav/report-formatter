@@ -1,0 +1,6 @@
+[
+  {"id":"docx","title":"Документация python-docx","site":"python-docx","url":"https://python-docx.readthedocs.io/","accessed":"2026.12.08"},
+  {"id":"pandoc","title":"User’s Guide","site":"Pandoc","url":"https://pandoc.org/MANUAL.html","accessed":"2026.12.08"},
+  {"id":"unused","text":"Эта запись не используется и не должна попасть в отчёт."},
+  {"id":"assignment","kind":"assignment","text":"Задание к лабораторной работе. В список не включается."}
+]

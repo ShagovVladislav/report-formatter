@@ -1,0 +1,28 @@
+# Environments and Python cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Reports, uploaded files and runtime state
+output/
+work/
+input/
+uploads/
+*.docx
+*.pdf
+*.zip
+*.log
+
+# Personal settings and editor state
+rules.local.json
+*.local.json
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
